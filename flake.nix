@@ -19,6 +19,7 @@
     {
       apps = forAllSystems (system:
         let
+          pkgs = pkgsFor system;
           python = pkgs.python3;
           launcher = pkgs.writeShellScriptBin "castle-escape" ''
             exec ${python}/bin/python ${self}/castle_escape.py "$@"
